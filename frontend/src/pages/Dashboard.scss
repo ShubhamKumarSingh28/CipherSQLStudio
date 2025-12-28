@@ -1,0 +1,222 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.dashboard {
+  padding: $spacing-xl 0;
+  min-height: calc(100vh - 80px);
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+    
+    @include tablet-up {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    margin: 0;
+    
+    @include tablet-up {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+    margin-bottom: $spacing-2xl;
+    
+    @include tablet-up {
+      grid-template-columns: repeat(4, 1fr);
+      gap: $spacing-lg;
+    }
+  }
+
+  &__stat-card {
+    @include card;
+    padding: $spacing-lg;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  &__stat-number {
+    display: block;
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: $spacing-xs;
+    
+    @include tablet-up {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__stat-label {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    
+    @include desktop-up {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__section {
+    .card {
+      height: 100%;
+    }
+  }
+
+  &__activity-list,
+  &__progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__activity-item,
+  &__progress-item {
+    @include flex-between;
+    padding: $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-md;
+    transition: all 0.2s ease-in-out;
+    
+    &:hover {
+      border-color: $primary-color;
+      background-color: rgba($primary-color, 0.02);
+    }
+  }
+
+  &__activity-info,
+  &__progress-info {
+    flex: 1;
+  }
+
+  &__activity-title,
+  &__progress-title {
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+    font-size: $font-size-base;
+  }
+
+  &__activity-meta,
+  &__progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    
+    @include mobile-up {
+      flex-direction: column;
+      gap: $spacing-xs;
+    }
+    
+    @include tablet-up {
+      flex-direction: row;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__activity-status {
+    font-size: $font-size-lg;
+    
+    &--completed {
+      color: $success-color;
+    }
+  }
+
+  &__difficulty {
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    &--easy {
+      background-color: rgba($success-color, 0.1);
+      color: $success-color;
+    }
+    
+    &--medium {
+      background-color: rgba($warning-color, 0.1);
+      color: $warning-color;
+    }
+    
+    &--hard {
+      background-color: rgba($error-color, 0.1);
+      color: $error-color;
+    }
+  }
+
+  &__progress-attempts,
+  &__progress-queries {
+    font-weight: 500;
+  }
+
+  &__progress-actions {
+    margin-left: $spacing-md;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: $spacing-xl;
+    color: $text-secondary;
+    
+    p {
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  &__auth-required {
+    text-align: center;
+    padding: $spacing-2xl;
+    @include card;
+    max-width: 500px;
+    margin: 0 auto;
+    
+    h2 {
+      color: $text-primary;
+      margin-bottom: $spacing-md;
+    }
+    
+    p {
+      color: $text-secondary;
+      margin: 0;
+    }
+  }
+
+  // Loading and error states
+  .loading,
+  .error {
+    max-width: 500px;
+    margin: $spacing-2xl auto;
+    text-align: center;
+  }
+}

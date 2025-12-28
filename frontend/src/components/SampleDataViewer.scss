@@ -1,0 +1,229 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.sample-data-viewer {
+  @include card;
+  padding: 0;
+  overflow: hidden;
+
+  &__header {
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $border-color;
+    background-color: $background-color;
+    
+    @include mobile-up {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $spacing-md;
+    }
+    
+    @include tablet-up {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row;
+      gap: 0;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+    
+    @include tablet-up {
+      margin-bottom: 0;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    gap: $spacing-xs;
+    flex-wrap: wrap;
+  }
+
+  &__tab {
+    padding: $spacing-xs $spacing-sm;
+    border: 1px solid $border-color;
+    background-color: $surface-color;
+    color: $text-secondary;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    
+    &:hover {
+      background-color: $background-color;
+      color: $text-primary;
+    }
+    
+    &--active {
+      background-color: $primary-color;
+      color: white;
+      border-color: $primary-color;
+      
+      &:hover {
+        background-color: $primary-dark;
+      }
+    }
+  }
+
+  &__content {
+    max-height: 400px;
+    overflow: auto;
+    
+    @include tablet-up {
+      max-height: 500px;
+    }
+  }
+
+  &__empty {
+    padding: $spacing-xl;
+    text-align: center;
+    color: $text-secondary;
+    font-style: italic;
+  }
+
+  &__table-info {
+    padding: $spacing-lg;
+    border-bottom: 1px solid $border-color;
+    background-color: rgba($background-color, 0.5);
+  }
+
+  &__table-name {
+    margin: 0 0 $spacing-md 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $primary-color;
+    font-family: $font-family-mono;
+  }
+
+  &__schema-title {
+    margin: 0 0 $spacing-sm 0;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  &__column {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+  }
+
+  &__column-name {
+    font-weight: 600;
+    color: $text-primary;
+    font-family: $font-family-mono;
+  }
+
+  &__column-type {
+    color: $text-secondary;
+    text-transform: uppercase;
+    font-size: $font-size-xs;
+    letter-spacing: 0.5px;
+  }
+
+  &__table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+    
+    @include tablet-up {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__header-cell {
+    background-color: $background-color;
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    font-weight: 600;
+    color: $text-primary;
+    border-bottom: 2px solid $border-color;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    white-space: nowrap;
+    font-family: $font-family-mono;
+    
+    &:not(:last-child) {
+      border-right: 1px solid $border-color;
+    }
+  }
+
+  &__row {
+    &:nth-child(even) {
+      background-color: rgba($background-color, 0.3);
+    }
+    
+    &:hover {
+      background-color: rgba($primary-color, 0.05);
+    }
+  }
+
+  &__cell {
+    padding: $spacing-sm $spacing-md;
+    border-bottom: 1px solid $border-color;
+    vertical-align: top;
+    max-width: 150px;
+    word-wrap: break-word;
+    
+    &:not(:last-child) {
+      border-right: 1px solid $border-color;
+    }
+    
+    @include tablet-up {
+      max-width: 200px;
+    }
+  }
+
+  &__null {
+    color: $text-secondary;
+    font-style: italic;
+    font-size: $font-size-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // Custom scrollbar for webkit browsers
+  &__content::-webkit-scrollbar,
+  &__table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &__content::-webkit-scrollbar-track,
+  &__table-container::-webkit-scrollbar-track {
+    background: $background-color;
+  }
+
+  &__content::-webkit-scrollbar-thumb,
+  &__table-container::-webkit-scrollbar-thumb {
+    background: $border-color;
+    border-radius: 4px;
+    
+    &:hover {
+      background: $secondary-color;
+    }
+  }
+}

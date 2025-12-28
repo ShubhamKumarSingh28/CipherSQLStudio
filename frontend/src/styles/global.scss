@@ -1,0 +1,312 @@
+@import 'variables';
+@import 'mixins';
+
+// Reset and base styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $text-primary;
+  background-color: $background-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: $spacing-md;
+}
+
+h1 {
+  font-size: $font-size-2xl;
+  
+  @include tablet-up {
+    font-size: $font-size-3xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-xl;
+  
+  @include tablet-up {
+    font-size: $font-size-2xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-lg;
+  
+  @include tablet-up {
+    font-size: $font-size-xl;
+  }
+}
+
+p {
+  margin-bottom: $spacing-md;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Links
+a {
+  color: $primary-color;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Buttons
+.btn {
+  @include button-base;
+  
+  &--primary {
+    @include button-primary;
+  }
+  
+  &--secondary {
+    @include button-secondary;
+  }
+  
+  &--small {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-xs;
+    min-height: 36px;
+    
+    @include tablet-up {
+      min-height: 32px;
+    }
+  }
+  
+  &--large {
+    padding: $spacing-md $spacing-lg;
+    font-size: $font-size-lg;
+    min-height: 52px;
+    
+    @include tablet-up {
+      min-height: 48px;
+    }
+  }
+}
+
+// Form elements
+.form-group {
+  margin-bottom: $spacing-lg;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.form-input {
+  @include input-base;
+}
+
+.form-textarea {
+  @include input-base;
+  resize: vertical;
+  min-height: 100px;
+}
+
+// Cards
+.card {
+  @include card;
+  padding: $spacing-lg;
+  
+  @include tablet-up {
+    padding: $spacing-xl;
+  }
+  
+  &__header {
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  &__title {
+    margin-bottom: $spacing-xs;
+  }
+  
+  &__subtitle {
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+  
+  &__body {
+    margin-bottom: $spacing-lg;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__footer {
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-color;
+    @include flex-between;
+    gap: $spacing-md;
+    
+    @include mobile-up {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    @include tablet-up {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+}
+
+// Grid system
+.container {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  &--1 {
+    grid-template-columns: 1fr;
+  }
+  
+  &--2 {
+    grid-template-columns: 1fr;
+    
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  &--3 {
+    grid-template-columns: 1fr;
+    
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// Utility classes
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: $text-primary; }
+.text-secondary { color: $text-secondary; }
+.text-success { color: $success-color; }
+.text-warning { color: $warning-color; }
+.text-error { color: $error-color; }
+
+.bg-primary { background-color: $primary-color; }
+.bg-surface { background-color: $surface-color; }
+.bg-background { background-color: $background-color; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+
+.mt-0 { margin-top: 0; }
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+.p-xl { padding: $spacing-xl; }
+
+// Loading states
+.loading {
+  @include flex-center;
+  padding: $spacing-xl;
+  
+  &__spinner {
+    @include spinner;
+  }
+  
+  &__text {
+    margin-left: $spacing-md;
+    color: $text-secondary;
+  }
+}
+
+// Error states
+.error {
+  padding: $spacing-md;
+  background-color: rgba($error-color, 0.1);
+  border: 1px solid rgba($error-color, 0.3);
+  border-radius: $border-radius-md;
+  color: $error-color;
+  
+  &__title {
+    font-weight: 600;
+    margin-bottom: $spacing-xs;
+  }
+  
+  &__message {
+    font-size: $font-size-sm;
+  }
+}
+
+// Success states
+.success {
+  padding: $spacing-md;
+  background-color: rgba($success-color, 0.1);
+  border: 1px solid rgba($success-color, 0.3);
+  border-radius: $border-radius-md;
+  color: $success-color;
+}
+
+// Hidden utilities
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@include mobile-up {
+  .hidden-mobile { display: none; }
+}
+
+@include tablet-up {
+  .hidden-tablet { display: none; }
+  .visible-mobile { display: none; }
+}
+
+@include desktop-up {
+  .hidden-desktop { display: none; }
+}

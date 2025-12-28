@@ -1,0 +1,139 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.assignment-list {
+  padding: $spacing-xl 0;
+  min-height: calc(100vh - 80px);
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+    
+    @include tablet-up {
+      margin-bottom: $spacing-xl;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+    
+    @include tablet-up {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    
+    @include tablet-up {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+    margin-bottom: $spacing-2xl;
+    
+    @include tablet-up {
+      grid-template-columns: repeat(4, 1fr);
+      gap: $spacing-lg;
+    }
+  }
+
+  &__stat {
+    @include card;
+    padding: $spacing-lg;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  &__stat-number {
+    display: block;
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: $spacing-xs;
+    
+    @include tablet-up {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__stat-label {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+    
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: $spacing-2xl;
+    @include card;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  &__empty-icon {
+    font-size: 4rem;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__empty-title {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  &__empty-text {
+    color: $text-secondary;
+    margin-bottom: $spacing-lg;
+    line-height: 1.6;
+  }
+
+  // Loading and error states
+  .loading,
+  .error {
+    max-width: 500px;
+    margin: $spacing-2xl auto;
+    text-align: center;
+  }
+
+  // Responsive adjustments
+  @include mobile-up {
+    padding: $spacing-lg 0;
+  }
+
+  @include tablet-up {
+    padding: $spacing-2xl 0;
+  }
+}

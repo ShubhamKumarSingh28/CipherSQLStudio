@@ -1,0 +1,131 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.header {
+  background-color: $surface-color;
+  border-bottom: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__content {
+    @include flex-between;
+    padding: $spacing-md 0;
+    
+    @include tablet-up {
+      padding: $spacing-lg 0;
+    }
+  }
+
+  &__logo {
+    @include flex-center;
+    gap: $spacing-sm;
+    text-decoration: none;
+    color: $text-primary;
+    font-weight: 600;
+    font-size: $font-size-lg;
+    
+    &:hover {
+      text-decoration: none;
+      color: $primary-color;
+    }
+    
+    @include tablet-up {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__logo-icon {
+    font-size: $font-size-xl;
+    
+    @include tablet-up {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__logo-text {
+    display: none;
+    
+    @include tablet-up {
+      display: block;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    
+    @include tablet-up {
+      gap: $spacing-lg;
+    }
+  }
+
+  &__auth {
+    display: flex;
+    gap: $spacing-sm;
+    
+    @include mobile-up {
+      flex-direction: column;
+      gap: $spacing-xs;
+    }
+    
+    @include tablet-up {
+      flex-direction: row;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    
+    @include mobile-up {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $spacing-xs;
+    }
+    
+    @include tablet-up {
+      flex-direction: row;
+      align-items: center;
+      gap: $spacing-md;
+    }
+  }
+
+  &__user-name {
+    font-size: $font-size-sm;
+    color: $text-primary;
+    font-weight: 500;
+    
+    @include tablet-up {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__nav-link {
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius-md;
+    color: $text-secondary;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    
+    &:hover {
+      color: $primary-color;
+      background-color: rgba($primary-color, 0.1);
+      text-decoration: none;
+    }
+    
+    &--active {
+      color: $primary-color;
+      background-color: rgba($primary-color, 0.1);
+    }
+    
+    @include tablet-up {
+      padding: $spacing-xs $spacing-md;
+    }
+  }
+}

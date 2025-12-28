@@ -1,0 +1,125 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.sql-editor {
+  @include card;
+  padding: 0;
+  overflow: hidden;
+
+  &__header {
+    @include flex-between;
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $border-color;
+    background-color: $background-color;
+    
+    @include mobile-up {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $spacing-md;
+    }
+    
+    @include tablet-up {
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__execute-btn {
+    @include flex-center;
+    gap: $spacing-xs;
+    min-width: 140px;
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__spinner {
+    @include spinner(16px, white);
+  }
+
+  &__container {
+    position: relative;
+    border-bottom: 1px solid $border-color;
+    
+    // Monaco editor overrides
+    .monaco-editor {
+      .margin {
+        background-color: $background-color !important;
+      }
+      
+      .monaco-editor-background {
+        background-color: $surface-color !important;
+      }
+      
+      .current-line {
+        background-color: rgba($primary-color, 0.05) !important;
+      }
+      
+      .line-numbers {
+        color: $text-secondary !important;
+      }
+      
+      .cursor {
+        color: $primary-color !important;
+      }
+    }
+  }
+
+  &__footer {
+    padding: $spacing-sm $spacing-lg;
+    background-color: $background-color;
+    border-top: 1px solid $border-color;
+  }
+
+  &__hint {
+    font-size: $font-size-xs;
+    color: $text-secondary;
+    
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      background-color: $surface-color;
+      border: 1px solid $border-color;
+      border-radius: $border-radius-sm;
+      font-family: $font-family-mono;
+      font-size: $font-size-xs;
+      font-weight: 600;
+      color: $text-primary;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // Responsive adjustments
+  @include mobile-up {
+    &__container {
+      min-height: 250px;
+    }
+  }
+
+  @include tablet-up {
+    &__container {
+      min-height: 300px;
+    }
+  }
+
+  @include desktop-up {
+    &__container {
+      min-height: 350px;
+    }
+  }
+}

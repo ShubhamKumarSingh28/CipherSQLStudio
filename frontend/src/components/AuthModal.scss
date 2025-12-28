@@ -1,0 +1,159 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.auth-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md;
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  &__content {
+    position: relative;
+    background-color: $surface-color;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-lg;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    
+    @include tablet-up {
+      max-width: 450px;
+    }
+  }
+
+  &__header {
+    @include flex-between;
+    padding: $spacing-xl $spacing-xl $spacing-lg;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    font-size: $font-size-2xl;
+    color: $text-secondary;
+    cursor: pointer;
+    padding: $spacing-xs;
+    line-height: 1;
+    
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  &__form {
+    padding: $spacing-xl;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+    
+    @include mobile-up {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    
+    @include tablet-up {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-md;
+    }
+  }
+
+  &__error {
+    background-color: rgba($error-color, 0.1);
+    border: 1px solid rgba($error-color, 0.3);
+    border-radius: $border-radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-lg;
+    color: $error-color;
+    font-size: $font-size-sm;
+    text-align: center;
+  }
+
+  &__submit {
+    width: 100%;
+    @include flex-center;
+    gap: $spacing-xs;
+    margin-top: $spacing-md;
+  }
+
+  &__spinner {
+    @include spinner(16px, white);
+  }
+
+  &__footer {
+    padding: 0 $spacing-xl $spacing-xl;
+    text-align: center;
+  }
+
+  &__switch {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+
+  &__switch-btn {
+    background: none;
+    border: none;
+    color: $primary-color;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: $spacing-xs;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // Form overrides for modal
+  .form-group {
+    margin-bottom: $spacing-lg;
+  }
+
+  .form-input {
+    &:focus {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  // Animation
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
